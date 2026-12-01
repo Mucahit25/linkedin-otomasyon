@@ -163,7 +163,7 @@
           "hash": "bfd9f883ba44e122c66c40d2d2213e5dfa4a462f7e68c45a2c51fdf96b779511"
         }
       ],
-      "durum": "planlandi",
+      "durum": "paylasildi",
       "buffer_post_id": "6b069637b6204bca46daf5c8",
       "planlanan": "2026-12-01T05:58:00+00:00",
       "olusturma": "2026-11-25T08:02:47.616346+00:00",
@@ -175,7 +175,8 @@
         "#fuar"
       ],
       "metin": "Cephenin üstüne yatay bir ritim koyunca stand uzaktan tek parça okunuyor.\n\nBu projede üst bandı dikey ahşap çıtalarla kurguladık. Çıtaların arasındaki ışık çizgileri bandı hafifletiyor, koridorun iki yanından bakan biri de standın tam genişliğini tek bakışta algılıyor. Bandın altına sıralanan asma yeşillikler, beyaz cepheyi yumuşatıyor.\n\nAlt katmanda sade kalmaya çalıştık. Solda alçak bir karşılama tezgâhı, ortada ışıklı raflara açılan geniş bir giriş, sağda siyah çerçeveli gridli bir yüzey var. Zemindeki açık ahşap, üst banttaki tonla eşleşip iki seviyeyi birbirine bağlıyor.\n\nCephenin tamamını tek bir malzeme ve ışık diliyle çözmek, render sunumunda müşterinin \"bütün bunlar birbirine nasıl bağlanıyor\" sorusuna ek açıklama gerektirmiyor.\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.\n\n#fuarstandı #standtasarımı #fuartasarımı #fuar",
-      "hazir": "hazir/04728be32aea911b"
+      "hazir": "hazir/04728be32aea911b",
+      "paylasilma": "2026-12-01T05:58:00+00:00"
     },
     {
       "proje_id": "cf832d5a79ae958f",
@@ -259,9 +260,9 @@
           "hash": "687658d59ab68f9ca0047997fad5d8e68295134c85aae34fb1b2decfd9a88057"
         }
       ],
-      "durum": "taslak",
+      "durum": "planlandi",
       "buffer_post_id": "6b0d314a5f81e331a98d8b10",
-      "planlanan": "2026-12-07T09:11:00+03:00",
+      "planlanan": "2026-12-07T06:11:00+00:00",
       "olusturma": "2026-11-30T08:18:01.355197+00:00",
       "aciklama": "Yüksek bir fuar salonunda stand, tavanını kendisi kurarsa ölçeğini bulur.\n\nBurada beyaz tavan plakalarını salonun koyu çelik kafesinden bilinçli olarak ayırdık. Gömme spotlu bu alçak plakalar, altındaki alanı salondan ayrı bir hacim gibi okutuyor. Plakaların yükseklik farkı da cepheyi tek bir uzun blok olmaktan çıkarıp üç ayrı durağa bölüyor.\n\nSiyah ince kolonlar bu ritmi dikey olarak tekrar ediyor. Açık ahşap zemin ve taş dokulu yüzeyler beyazı sıcak tutuyor, yeşil duvar ise tek canlı renk olarak orta bölümü işaretliyor. Oturma grubu cephenin arkasında kalıyor, koridordan bakan biri alanın derinliğini önden okuyabiliyor.\n\nYüksek tavanlı salonlarda tavan kurgusunu render üzerinde baştan göstermek, müşterinin standı salon içinde nasıl duracağını toplantıda görmesini sağlıyor.\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.",
       "etiketler": [
@@ -272,6 +273,30 @@
       ],
       "metin": "Yüksek bir fuar salonunda stand, tavanını kendisi kurarsa ölçeğini bulur.\n\nBurada beyaz tavan plakalarını salonun koyu çelik kafesinden bilinçli olarak ayırdık. Gömme spotlu bu alçak plakalar, altındaki alanı salondan ayrı bir hacim gibi okutuyor. Plakaların yükseklik farkı da cepheyi tek bir uzun blok olmaktan çıkarıp üç ayrı durağa bölüyor.\n\nSiyah ince kolonlar bu ritmi dikey olarak tekrar ediyor. Açık ahşap zemin ve taş dokulu yüzeyler beyazı sıcak tutuyor, yeşil duvar ise tek canlı renk olarak orta bölümü işaretliyor. Oturma grubu cephenin arkasında kalıyor, koridordan bakan biri alanın derinliğini önden okuyabiliyor.\n\nYüksek tavanlı salonlarda tavan kurgusunu render üzerinde baştan göstermek, müşterinin standı salon içinde nasıl duracağını toplantıda görmesini sağlıyor.\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.\n\n#fuarstandı #standtasarımı #fuar #exhibitiondesign",
       "hazir": "hazir/82b4c2a6b51b7ff0"
+    },
+    {
+      "proje_id": "190b7afd69816587",
+      "ad": "Cezeri_fuar_led.jpg",
+      "tur": "tekli",
+      "gorseller": [
+        {
+          "ad": "Cezeri_fuar_led.jpg",
+          "hash": "2b462bff80483d39ef0e526e859e2f277c96abcbc3dc0078a2d8386944295e28"
+        }
+      ],
+      "durum": "gonderiliyor",
+      "buffer_post_id": null,
+      "planlanan": "2026-12-08T08:39:00+03:00",
+      "olusturma": "2026-12-01T09:09:08.191863+00:00",
+      "aciklama": "Tek bir ışık çizgisi, standın bütün hacmini çizebilir.\n\nBu projede yeşil hattı çerçevenin üst kenarından başlatıp kolonlardan geçirdik, zemindeki siyah-beyaz karoların çevresinde kapattık. Koyu salon zemininde stand sınırı net okunuyor, kalabalık koridorda gözün standı bulması için ek bir yüzeye gerek kalmıyor.\n\nÇizginin içinde kalan alan bilinçli olarak sakin. Dikey ahşap kolon ve taş dokulu çıtalı yüzey beyaz kütleyi sıcak tutuyor, üstteki rafta sıralanan bitkiler ağır siyah çerçeveyi hafifletiyor. Köşedeki yüksek panel ise iki yönden gelen ziyaretçiye aynı anda görünüyor. Önde alçak bir karşılama tezgâhı, arkada oturma noktası var.\n\nTek renkli bir çizgiyi baştan sona tutarlı kullanmak, render sunumunda müşteriye stand sınırını ve görünürlüğü ayrıca anlatma ihtiyacını azaltıyor. 💡\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.",
+      "etiketler": [
+        "#fuarstandı",
+        "#standtasarımı",
+        "#köşestand",
+        "#exhibitionstand"
+      ],
+      "metin": "Tek bir ışık çizgisi, standın bütün hacmini çizebilir.\n\nBu projede yeşil hattı çerçevenin üst kenarından başlatıp kolonlardan geçirdik, zemindeki siyah-beyaz karoların çevresinde kapattık. Koyu salon zemininde stand sınırı net okunuyor, kalabalık koridorda gözün standı bulması için ek bir yüzeye gerek kalmıyor.\n\nÇizginin içinde kalan alan bilinçli olarak sakin. Dikey ahşap kolon ve taş dokulu çıtalı yüzey beyaz kütleyi sıcak tutuyor, üstteki rafta sıralanan bitkiler ağır siyah çerçeveyi hafifletiyor. Köşedeki yüksek panel ise iki yönden gelen ziyaretçiye aynı anda görünüyor. Önde alçak bir karşılama tezgâhı, arkada oturma noktası var.\n\nTek renkli bir çizgiyi baştan sona tutarlı kullanmak, render sunumunda müşteriye stand sınırını ve görünürlüğü ayrıca anlatma ihtiyacını azaltıyor. 💡\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.\n\n#fuarstandı #standtasarımı #köşestand #exhibitionstand",
+      "hazir": "hazir/190b7afd69816587"
     }
   ],
   "gonderilen_uyarilar": []
