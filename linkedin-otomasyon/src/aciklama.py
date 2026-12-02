@@ -92,7 +92,7 @@ TURLER = {
     },
     "soru": {
         "ad": "SORU",
-        "max": 300,
+        "max": 360,
         "tarif": (
             "Stand firmalarına cevaplaması kolay TEK soru sor. Soru onların günlük işinden olsun:\n"
             "müşteri itirazı, son dakika revizyonu, eksik brif, yoğun dönem, sunum günü.\n"
@@ -146,6 +146,10 @@ Renderı baştan sona tarif etme. Kısa olan kazanır.
 
 BUGÜNÜN TÜRÜ: {t['ad']}
 {t['tarif']}
+
+ANİMASYON (her metinde zorunlu, kullanıcı isteği 2026-12-02): tek kısa cümleyle, stand tasarımıyla
+birlikte müşteriye sunulacak 3D animasyon videosunu da hazırladığımızı söyle. Hizmet olarak söyle;
+bu render için animasyon yapıldığını iddia etme. Metnin akışına otursun, her seferinde farklı cümle kur.
 
 Biçim (zorunlu):
 - İlk satır kanca: tek cümle, en fazla {ayar.get('ilk_satir_max', 80)} karakter. Okuyanın derdi ya da
@@ -207,6 +211,8 @@ def kural_hatalari(aciklama: str, ayar: dict, tur: str | None = None) -> list[st
     ilk_max = int(ayar.get("ilk_satir_max", 0) or 0)
     if ilk_max and len(ilk) > ilk_max:
         hatalar.append(f"İlk satır {len(ilk)} karakter, en fazla {ilk_max} olmalı.")
+    if aciklama.strip() and "animasyon" not in tr_kucuk(aciklama):
+        hatalar.append("3D animasyon videosu da hazırladığımızı söyleyen kısa bir cümle yok, ekle.")
     if tur == "soru" and not aciklama.strip().endswith("?"):
         hatalar.append("Soru türünde metin soru işaretiyle bitmeli.")
     if aciklama.strip() and len(aciklama) < int(ayar.get("min_karakter", 0)):
