@@ -5,7 +5,7 @@
 > `bilgi.txt` ekle (fuar, şehir, m², ahşap/modüler). Firma adını yalnız bilgi notuna yazarsan kullanır.
 >
 > **Gerisi otomatik:** Bilgisayar her gün (ve her açılışta) yeni renderları GitHub'a gönderir.
-> GitHub hemen ve her sabah çalışır: görseli 4:5 yapar, logoyu ekler, LinkedIn metnini yazar,
+> GitHub hemen ve her sabah çalışır: görseli kendi oranıyla (yatay, bulanıksız) hazırlar, logoyu ekler, LinkedIn metnini yazar,
 > hafta içi her güne 1 paylaşım olacak şekilde Buffer'da **planlar**, sana mail atar.
 > Onay gerekmez (2026-12-02'den beri). Hiçbir render iki kez paylaşılmaz.
 
