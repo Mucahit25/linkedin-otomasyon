@@ -42,9 +42,13 @@ dosya:
   azami_mb: 50             # bunun üstündeki dosyalar atlanır (GitHub sınırı)
 
 gorsel:
-  genislik: 1080
-  yukseklik: 1350
-  yontem: bulanik_cerceve
+  # 2026-12-02 kullanıcı: "önceki gönderilerim yataydı, dikey ve arası bulanık çirkin".
+  # dogal: render kendi oranıyla (yatay), bulanık çerçeve yok. Eski hali: bulanik_cerceve.
+  yontem: dogal
+  genislik: 1440             # dogal: çıktı genişliği (yükseklik renderın oranından gelir)
+  yukseklik: 1350            # yalnız bulanik_cerceve için
+  oran_en_az: 0.8
+  oran_en_cok: 1.91
   jpeg_kalite: 90
   azami_cikti_mb: 8
   bulaniklik_yaricapi: 40

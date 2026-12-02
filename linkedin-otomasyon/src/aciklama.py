@@ -41,6 +41,9 @@ _EMOJI = re.compile(
 )
 
 
+SAPKASIZ = str.maketrans("âîûÂÎÛ", "aiuAIU")  # kullanıcı şapkalı harf istemiyor
+
+
 class AciklamaHatasi(Exception):
     """Açıklama üretilemedi veya kurallara uymadı."""
 
@@ -395,7 +398,7 @@ def aciklama_yaz(gorseller: list[Path], bilgi: str | None, onceki_aciklamalar: l
     except anthropic.APIConnectionError as e:
         raise AciklamaHatasi("Claude'a bağlanılamadı (internet sorunu).") from e
 
-    aciklama = sonuc["aciklama"].strip()
+    aciklama = sonuc["aciklama"].strip().translate(SAPKASIZ)
     etiketler = etiketleri_kur(sonuc.get("proje_etiketleri", []), ayar, gecmis_etiketler)
     return {"aciklama": aciklama, "etiketler": etiketler, "tur": tur,
             "metin": f"{aciklama}\n\n{' '.join(etiketler)}"}
