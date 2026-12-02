@@ -35,6 +35,17 @@ SEMA = {
     "additionalProperties": False,
 }
 
+# Kalite kapısı (Dolunay'ın reviewer'ı gibi, ölçüt Hormozi düzeni): ayrı bir çağrı metni 1-10 puanlar.
+PUAN_SEMA = {
+    "type": "object",
+    "properties": {
+        "puan": {"type": "integer"},
+        "gerekce": {"type": "string"},
+    },
+    "required": ["puan", "gerekce"],
+    "additionalProperties": False,
+}
+
 # Bayraklar ve birleşik emojiler dahil kabaca emoji yakalayıcı
 _EMOJI = re.compile(
     "[\U0001F1E6-\U0001F1FF]{2}|[\U0001F300-\U0001FAFF☀-➿⬀-⯿]",
@@ -73,6 +84,23 @@ def _kucuk_kopya_b64(yol: Path, kenar: int = 1024) -> str:
 GUNLER = ["pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi", "pazar"]
 
 TURLER = {
+    # 2026-12-02 kullanıcı: "Dolunay gibi ilerleyelim". Dolunay'ın X ve LinkedIn Yazarı'ndan:
+    # Pazartesi gündem araştırması (internetten), Perşembe pratik tavsiye, her metne kalite puanı.
+    "gundem": {
+        "ad": "GÜNDEM",
+        "gundem": True,
+        "tarif": (
+            "Kullanıcı metnindeki GÜNDEM NOTU'nda önümüzdeki haftalarda Türkiye'de açılacak fuarlar var\n"
+            "(resmi fuar takviminden). Bunlardan dekoratörlerin en çok stand işi alacağı bir ya da iki\n"
+            "fuarı seç. Fuar adını ve tarihini yalnız nottaki gibi yaz; notta olmayan fuar, tarih,\n"
+            "katılımcı sayısı ya da istatistik yazma. 'Bugünden X gün sonra', 'X hafta kaldı' gibi\n"
+            "sayım yazma (metin önceden yazılıp sonra yayınlanır); yalnız tarihi yaz.\n"
+            "Gündemi dekoratörün işine bağla: o fuarın brifleri ne zaman gelir, tasarım için kaç gün kalır,\n"
+            "neye şimdiden hazırlanmalı.\n"
+            "Yapı: kanca (fuar adı + tarih gibi tek somut bilgi) / 2-3 kısa satır: dekoratör için anlamı /\n"
+            "son satır: bu hafta yapılacak tek şey. Render yalnız bağlamdır, tarif edilmez. Çağrı yazma.\n"
+            "Metne link koyma."),
+    },
     "ders": {
         "ad": "DERS",
         "tarif": (
@@ -237,6 +265,38 @@ def kural_hatalari(aciklama: str, ayar: dict, tur: str | None = None) -> list[st
     return hatalar
 
 
+PUAN_OLCUTU = """Sen bir LinkedIn metin editörüsün. Ölçüt Alex Hormozi'nin kısa ve net yazı düzeni.
+Okuyan: Türkiye'deki stand üreticisi / dekoratör firmanın sahibi ya da proje müdürü.
+Sana verilen metni 1-10 arası puanla:
+- İlk satır (kanca) okuyanın derdini ya da somut bir bilgiyi veriyor mu, kaydırmayı durdurur mu?
+- Tek fikir mi? Her satır işe yarıyor mu, doldurma cümle var mı?
+- Kısa ve net mi? Gereksiz sıfat, reklam dili, klişe var mı?
+- Okuyana somut bir fayda (bilgi, ders, karar, soru, teklif) bırakıyor mu?
+- Bugünün türünün tarifine uyuyor mu?
+- Doğal Türkçe mi, çeviri kokuyor mu?
+Sahibin zorunlu kuralı: her metinde 3D animasyon videosunu da hazırladığımızı söyleyen tek kısa
+cümle bulunur. Bu cümlenin varlığı için puan kırma; yalnız akışa oturmuyorsa gerekçede söyle.
+7 = yayınlanabilir. 9-10 yalnız gerçekten keskin metne. Gerekçede en zayıf noktayı ve nasıl
+düzeltileceğini en fazla iki cümleyle yaz. Araç kullanma, yalnız puanla."""
+
+
+def kalite_puani(aciklama: str, tur: str, model: str, notu: str = "") -> tuple[int, str]:
+    """Kalite kapısı: (puan 1-10, gerekçe). Puanlayıcı çökerse (-1, ...) döner; çağıran
+    bunu geçiş sayar (Dolunay'daki gibi: kapı çökünce gönderi durmaz).
+    notu: gündem türünde yazarın kullandığı fuar listesi; metindeki fuar adı ve tarihi buna uymalı."""
+    t = TURLER.get(tur, TURLER["karar"])
+    sistem = f"{PUAN_OLCUTU}\n\nBugünün türü: {t['ad']}\n{t['tarif']}"
+    if notu:
+        sistem += ("\n\nYazarın elindeki GÜNDEM NOTU aşağıda. Metindeki fuar adı ya da tarihi notla "
+                   f"uyuşmuyorsa ya da notta olmayan bir fuar geçiyorsa puan en fazla 3 olur.\n{notu}")
+    try:
+        s = _abonelik_cagir(model, sistem, [], f"Puanlanacak metin:\n{aciklama}", sema=PUAN_SEMA)
+        puan = int(s.get("puan", 0))
+    except (AciklamaHatasi, ValueError, TypeError):
+        return -1, "puanlanamadı"
+    return max(1, min(10, puan)), str(s.get("gerekce", "")).strip()
+
+
 def _sade(metin: str) -> str:
     """Karşılaştırma için: küçük harf, tırnak türleri ve fazla boşluk eşitlenir."""
     metin = tr_kucuk(metin).replace("’", "'").replace("‘", "'")
@@ -268,32 +328,36 @@ def etiketleri_kur(proje_etiketleri: list[str], ayar: dict, gecmis_etiketler: li
     return secilen
 
 
-def _abonelik_cagir(model: str, sistem: str, gorseller: list[Path], kullanici_metni: str) -> dict:
+def _abonelik_cagir(model: str, sistem: str, gorseller: list[Path], kullanici_metni: str,
+                    sema: dict | None = None) -> dict:
     """Claude aboneliğiyle (Claude Code komut satırı) çalıştırır.
 
     Bulutta CLAUDE_CODE_OAUTH_TOKEN ile, yerelde bilgisayardaki Claude girişiyle çalışır.
     ANTHROPIC_API_KEY ortamdan çıkarılır; yoksa abonelik yerine API ücreti kullanılır.
+    sema: yanıt yapısı (varsayılan açıklama yapısı; kalite kapısı PUAN_SEMA verir).
     """
     claude = shutil.which("claude")
     if not claude:
         raise AciklamaHatasi("Claude Code bulunamadı (kurulu değil).")
-    with tempfile.TemporaryDirectory(prefix="li_aciklama_") as gecici:
+    # Windows'ta Claude süreci klasörü bir süre tutabiliyor; silinemezse iş bozulmasın.
+    with tempfile.TemporaryDirectory(prefix="li_aciklama_", ignore_cleanup_errors=True) as gecici:
         gecici_yol = Path(gecici)
         yollar = []
         for sira, yol in enumerate(gorseller, start=1):
             hedef = gecici_yol / f"gorsel_{sira:02d}.jpg"
             hedef.write_bytes(base64.standard_b64decode(_kucuk_kopya_b64(yol)))
             yollar.append(str(hedef))
+        gorsel_satiri = (
+            "Önce şu görselleri Read aracıyla tek tek aç ve incele:\n"
+            + "\n".join(f"- {y}" for y in yollar) + "\n\n") if yollar else ""
         istem = (
-            f"{sistem}\n\n=== GÖREV ===\n"
-            f"Önce şu görselleri Read aracıyla tek tek aç ve incele:\n"
-            + "\n".join(f"- {y}" for y in yollar)
-            + f"\n\n{kullanici_metni}\n\nYanıtını yalnızca istenen JSON yapısında ver."
+            f"{sistem}\n\n=== GÖREV ===\n{gorsel_satiri}"
+            f"{kullanici_metni}\n\nYanıtını yalnızca istenen JSON yapısında ver."
         )
         ortam = {k: v for k, v in os.environ.items()
                  if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
         komut = [claude, "-p", "--output-format", "json",
-                 "--json-schema", json.dumps(SEMA),
+                 "--json-schema", json.dumps(sema or SEMA),
                  "--model", model, "--tools", "Read", "--allowedTools", "Read",
                  "--max-turns", "10"]
         try:
@@ -351,9 +415,22 @@ def aciklama_yaz(gorseller: list[Path], bilgi: str | None, onceki_aciklamalar: l
     zaman: paylaşım zamanı; günün metin türünü belirler (Pzt ders, Sal karar, ...)."""
     ayar = tum_ayar["aciklama"]
     tur = gun_turu(zaman, tum_ayar)
+    notu = ""
+    if TURLER[tur].get("gundem"):
+        from datetime import date
+        from zoneinfo import ZoneInfo
+
+        import gundem
+        dilim = ZoneInfo(tum_ayar.get("paylasim", {}).get("saat_dilimi", "Europe/Istanbul"))
+        gun = zaman.astimezone(dilim).date() if zaman else date.today()
+        notu = gundem.gundem_notu(gun, int(ayar.get("gundem_ileri_gun", 60)))
+        if not notu:  # takvim okunamadı: gönderi durmasın, o gün tavsiye yazılır
+            tur = "ders"
     sistem = _sistem_metni(ayar, tum_ayar["hesap"], tur)
     secili = gorseller[: int(ayar.get("gorsel_sayisi", 4))]
     metin = _kullanici_metni(bilgi, onceki_aciklamalar, ayar, len(gorseller))
+    if notu:
+        metin = f"GÜNDEM NOTU\n{notu}\n\n{metin}"
     motor = ayar.get("motor", "claude_abonelik")
 
     def duzeltme(onceki: dict, hatalar: list[str]) -> str:
@@ -362,6 +439,7 @@ def aciklama_yaz(gorseller: list[Path], bilgi: str | None, onceki_aciklamalar: l
                 + "\nHatalar:\n- " + "\n- ".join(hatalar)
                 + "\nKurallara uyan yeni bir açıklama yaz.")
 
+    puan = None
     try:
         if motor == "claude_abonelik":
             sonuc = _abonelik_cagir(ayar["model"], sistem, secili, metin)
@@ -370,6 +448,8 @@ def aciklama_yaz(gorseller: list[Path], bilgi: str | None, onceki_aciklamalar: l
                 sonuc = _abonelik_cagir(ayar["model"], sistem, secili,
                                         metin + "\n\n" + duzeltme(sonuc, hatalar))
                 hatalar = kural_hatalari(sonuc.get("aciklama", ""), ayar, tur)
+            if not hatalar and ayar.get("kalite_kapisi", True):
+                sonuc, puan = _kalite_kapisi(sonuc, ayar, tur, sistem, secili, metin, notu)
         elif motor == "api":
             istemci = istemci or anthropic.Anthropic()
             icerik = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
@@ -406,8 +486,35 @@ def aciklama_yaz(gorseller: list[Path], bilgi: str | None, onceki_aciklamalar: l
 
     aciklama = sonuc["aciklama"].strip().translate(SAPKASIZ)
     etiketler = etiketleri_kur(sonuc.get("proje_etiketleri", []), ayar, gecmis_etiketler)
-    return {"aciklama": aciklama, "etiketler": etiketler, "tur": tur,
-            "metin": f"{aciklama}\n\n{' '.join(etiketler)}"}
+    kaynaklar = []
+    if notu:
+        import gundem
+        kaynaklar = [gundem.KAYNAK]
+    return {"aciklama": aciklama, "etiketler": etiketler, "tur": tur, "puan": puan,
+            "kaynaklar": kaynaklar, "metin": f"{aciklama}\n\n{' '.join(etiketler)}"}
+
+
+def _kalite_kapisi(sonuc: dict, ayar: dict, tur: str, sistem: str, secili: list[Path],
+                   metin: str, notu: str = "") -> tuple[dict, int | None]:
+    """Eşiğin altındaki metin bir kez, puanlayıcının gerekçesiyle yeniden yazılır; iki
+    denemeden iyisi kalır. O da asgari puanın altındaysa gönderi hazırlanmaz (hata)."""
+    model = ayar["model"]
+    esik = int(ayar.get("kalite_esigi", 7))
+    asgari = int(ayar.get("kalite_asgari", 6))
+    puan, gerekce = kalite_puani(sonuc.get("aciklama", ""), tur, model, notu)
+    if puan < 0 or puan >= esik:
+        return sonuc, (puan if puan >= 0 else None)
+    istek = (metin + "\n\nÖnceki denemen kalite kapısında " + f"{puan}/10 aldı:\n"
+             + json.dumps(sonuc, ensure_ascii=False)
+             + f"\nEditörün notu: {gerekce}\nBu notu düzelten, daha kısa ve keskin yeni bir metin yaz.")
+    yeni = _abonelik_cagir(model, sistem, secili, istek)
+    if not kural_hatalari(yeni.get("aciklama", ""), ayar, tur):
+        puan2, gerekce2 = kalite_puani(yeni.get("aciklama", ""), tur, model, notu)
+        if puan2 < 0 or puan2 > puan:
+            sonuc, puan, gerekce = yeni, (puan2 if puan2 >= 0 else esik), gerekce2
+    if puan < asgari:
+        raise AciklamaHatasi(f"Metin kalite kapısından geçmedi ({puan}/10): {gerekce}")
+    return sonuc, puan
 
 
 if __name__ == "__main__":  # elle deneme: python src/aciklama.py <hazir_gorsel...> [--bilgi dosya]

@@ -194,7 +194,8 @@ class Tur:
         if self.deneme:
             self.bildirici.gonder(
                 f"Önizleme: {proje.ad}",
-                self._onizleme_metni(proje, zaman, sonuc["metin"], "Deneme: Buffer'a gönderilmedi."),
+                self._onizleme_metni(proje, zaman, sonuc["metin"], "Deneme: Buffer'a gönderilmedi.",
+                                     sonuc),
                 ekler=hazir[:3])
             self.yeni_gonderiler.append(proje.ad)
             return True
@@ -212,6 +213,9 @@ class Tur:
             "aciklama": sonuc["aciklama"],
             "etiketler": sonuc["etiketler"],
             "metin": sonuc["metin"],
+            "metin_turu": sonuc.get("tur"),
+            "puan": sonuc.get("puan"),
+            "kaynaklar": sonuc.get("kaynaklar") or [],
             "hazir": hazir_klasor.relative_to(self.kok).as_posix(),
         })
         sha = self.kaydi_yaz(f"linkedin: {proje.ad} hazırlandı [skip ci]", ekstra=[hazir_klasor])
@@ -239,14 +243,20 @@ class Tur:
 
         baslik = (f"Taslak hazır, onayını bekliyor: {proje.ad}" if self.taslak_modu
                   else f"Planlandı: {proje.ad}")
-        self.bildirici.gonder(baslik, self._onizleme_metni(proje, zaman, sonuc["metin"]),
+        self.bildirici.gonder(baslik, self._onizleme_metni(proje, zaman, sonuc["metin"], sonuc=sonuc),
                               ekler=hazir[:3])
         self.yeni_gonderiler.append(proje.ad)
         return True
 
-    def _onizleme_metni(self, proje: Proje, zaman: datetime, metin: str, not_: str = "") -> str:
+    def _onizleme_metni(self, proje: Proje, zaman: datetime, metin: str, not_: str = "",
+                        sonuc: dict | None = None) -> str:
         satirlar = [f"Proje: {proje.ad} ({len(proje.gorseller)} görsel)",
                     f"Önerilen zaman: {okunur(zaman, self.saat_dilimi)}"]
+        sonuc = sonuc or {}
+        if sonuc.get("puan") is not None:
+            satirlar.append(f"Kalite puanı: {sonuc['puan']}/10")
+        if sonuc.get("kaynaklar"):
+            satirlar.append("Gündem kaynakları: " + ", ".join(sonuc["kaynaklar"][:3]))
         if not_:
             satirlar.append(not_)
         elif self.taslak_modu:
