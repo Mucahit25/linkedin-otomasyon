@@ -213,7 +213,7 @@
         }
       ],
       "durum": "planlandi",
-      "buffer_post_id": "6b0ffab736ff560ac7a23b00",
+      "buffer_post_id": "6b1005aae555b876c8cc961f",
       "planlanan": "2026-12-03T06:27:00+00:00",
       "olusturma": "2026-11-26T08:01:15.023701+00:00",
       "aciklama": "Uzun bir standda marka adı tek yerde durursa yarısı görünmez.\n\nCephe boyunca markayı üç noktaya yerleştirdik: sol uç, orta ve sağ uç. Koridorun hangi yanından gelinirse gelinsin, ad önce karşıya çıkıyor.\n\nSiyah çerçeveyi ince, camı geniş tuttuk. Logoların önünde engel yok, içerisi de dışarıdan okunuyor.\n\nMüşterinize anlatması kolay bir karar: stand her mesafeden tanınıyor.",
@@ -225,7 +225,8 @@
       "metin": "Uzun bir standda marka adı tek yerde durursa yarısı görünmez.\n\nCephe boyunca markayı üç noktaya yerleştirdik: sol uç, orta ve sağ uç. Koridorun hangi yanından gelinirse gelinsin, ad önce karşıya çıkıyor.\n\nSiyah çerçeveyi ince, camı geniş tuttuk. Logoların önünde engel yok, içerisi de dışarıdan okunuyor.\n\nMüşterinize anlatması kolay bir karar: stand her mesafeden tanınıyor.\n\n#fuarstandı #standtasarımı #exhibitiondesign",
       "hazir": "hazir/07d557013a0512b4",
       "metin_turu": "karar",
-      "yeniden_yazildi": "2026-12-02 Hormozi düzeni"
+      "yeniden_yazildi": "2026-12-02 Hormozi düzeni",
+      "gorsel_duzeni": "dogal (2026-12-02)"
     },
     {
       "proje_id": "4aabf08ea0069dff",
@@ -238,7 +239,7 @@
         }
       ],
       "durum": "planlandi",
-      "buffer_post_id": "6b0ffab7e555b876c8c70f5f",
+      "buffer_post_id": "6b1005abea64aeeb7a283806",
       "planlanan": "2026-12-04T07:59:00+00:00",
       "olusturma": "2026-11-27T07:59:44.871488+00:00",
       "aciklama": "Aynı hafta üç brif geldiyse, dördüncüye tasarımcı yetişmez.\n\nFuar kapıda, müşteri sunum bekliyor. Biz o sırada brifinizi alıp işe başlayabiliriz.\n\nBrifi gönderin, stand tasarımını 2-3 gün içinde teslim edelim. 3 revize dahil, ahşap ve Maxima çalışıyoruz.\n\nİsterseniz müşteriye sunacağınız 3D animasyon videosunu da hazırlarız.\n\nMesaj atın ya da yoruma \"brif\" yazın.",
@@ -250,7 +251,8 @@
       "metin": "Aynı hafta üç brif geldiyse, dördüncüye tasarımcı yetişmez.\n\nFuar kapıda, müşteri sunum bekliyor. Biz o sırada brifinizi alıp işe başlayabiliriz.\n\nBrifi gönderin, stand tasarımını 2-3 gün içinde teslim edelim. 3 revize dahil, ahşap ve Maxima çalışıyoruz.\n\nİsterseniz müşteriye sunacağınız 3D animasyon videosunu da hazırlarız.\n\nMesaj atın ya da yoruma \"brif\" yazın.\n\n#fuarstandı #standtasarımı #maximastand",
       "hazir": "hazir/4aabf08ea0069dff",
       "metin_turu": "teklif",
-      "yeniden_yazildi": "2026-12-02 Hormozi düzeni"
+      "yeniden_yazildi": "2026-12-02 Hormozi düzeni",
+      "gorsel_duzeni": "dogal (2026-12-02)"
     },
     {
       "proje_id": "82b4c2a6b51b7ff0",
@@ -263,7 +265,7 @@
         }
       ],
       "durum": "planlandi",
-      "buffer_post_id": "6b0ffab7f15b5e1147c2874c",
+      "buffer_post_id": "6b1005adea64aeeb7a283a27",
       "planlanan": "2026-12-07T06:11:00+00:00",
       "olusturma": "2026-11-30T08:18:01.355197+00:00",
       "aciklama": "Müşteriye kuşbakışı değil, koridordan göz hizasında render gösterin.\n\nKuşbakışı plan düzenli durur ama ziyaretçi standı oradan görmez. Karar veren de kendini ziyaretçinin yerine koyunca daha hızlı karar verir.\n\nBu görseli koridor hizasından, uzun kenara açılı aldık. Cephe, giriş ve oturma alanı tek karede okunuyor.\n\nYarın sunumun ilk görselini koridorun köşesinden, göz hizasında seçin.",
@@ -275,7 +277,8 @@
       "metin": "Müşteriye kuşbakışı değil, koridordan göz hizasında render gösterin.\n\nKuşbakışı plan düzenli durur ama ziyaretçi standı oradan görmez. Karar veren de kendini ziyaretçinin yerine koyunca daha hızlı karar verir.\n\nBu görseli koridor hizasından, uzun kenara açılı aldık. Cephe, giriş ve oturma alanı tek karede okunuyor.\n\nYarın sunumun ilk görselini koridorun köşesinden, göz hizasında seçin.\n\n#fuarstandı #standtasarımı #fuartasarımı",
       "hazir": "hazir/82b4c2a6b51b7ff0",
       "metin_turu": "ders",
-      "yeniden_yazildi": "2026-12-02 Hormozi düzeni"
+      "yeniden_yazildi": "2026-12-02 Hormozi düzeni",
+      "gorsel_duzeni": "dogal (2026-12-02)"
     },
     {
       "proje_id": "190b7afd69816587",
@@ -288,7 +291,7 @@
         }
       ],
       "durum": "planlandi",
-      "buffer_post_id": "6b0ffab8f15b5e1147c288a5",
+      "buffer_post_id": "6b1005aeb7370d9bdf02138d",
       "planlanan": "2026-12-08T05:39:00+00:00",
       "olusturma": "2026-12-01T09:09:08.191863+00:00",
       "aciklama": "Koyu fuar salonunda standın sınırını tek bir ışık çizgisi çiziyor.\n\nYeşil hattı zemin kenarından başlatıp üst çerçevenin çevresinden dolaştırdık. Stand, koyu zeminden ve komşu standlardan net ayrılıyor.\n\nTek çizgi hem alanı hem silueti anlatıyor. Müşterinize ayrıca açıklama yapmadan \"burası bizim alanımız\" dedirtiyor.",
@@ -300,7 +303,8 @@
       "metin": "Koyu fuar salonunda standın sınırını tek bir ışık çizgisi çiziyor.\n\nYeşil hattı zemin kenarından başlatıp üst çerçevenin çevresinden dolaştırdık. Stand, koyu zeminden ve komşu standlardan net ayrılıyor.\n\nTek çizgi hem alanı hem silueti anlatıyor. Müşterinize ayrıca açıklama yapmadan \"burası bizim alanımız\" dedirtiyor.\n\n#fuarstandı #standtasarımı #ledaydınlatma",
       "hazir": "hazir/190b7afd69816587",
       "metin_turu": "karar",
-      "yeniden_yazildi": "2026-12-02 Hormozi düzeni"
+      "yeniden_yazildi": "2026-12-02 Hormozi düzeni",
+      "gorsel_duzeni": "dogal (2026-12-02)"
     },
     {
       "proje_id": "82ea630c31241e19",
@@ -313,7 +317,7 @@
         }
       ],
       "durum": "planlandi",
-      "buffer_post_id": "6b0ffab8ea64aeeb7a229eb0",
+      "buffer_post_id": "6b1005af36ff560ac7a7b20d",
       "planlanan": "2026-12-09T12:35:00+03:00",
       "olusturma": "2026-12-02T09:08:42.957776+00:00",
       "aciklama": "Sunum sabahı gelen revizyon, planı en çok bozan revizyondur.\n\nMarka adı cephede birkaç yerde geçince tek bir değişiklik birkaç yüzeyi birden etkiliyor.\n\nSiz son dakika isteklerinde en çok neyle uğraşıyorsunuz: logo yeri, renk mi, yoksa yerleşim mi?",
@@ -325,7 +329,8 @@
       "metin": "Sunum sabahı gelen revizyon, planı en çok bozan revizyondur.\n\nMarka adı cephede birkaç yerde geçince tek bir değişiklik birkaç yüzeyi birden etkiliyor.\n\nSiz son dakika isteklerinde en çok neyle uğraşıyorsunuz: logo yeri, renk mi, yoksa yerleşim mi?\n\n#fuarstandı #standtasarımı #modülerstand",
       "hazir": "hazir/82ea630c31241e19",
       "metin_turu": "soru",
-      "yeniden_yazildi": "2026-12-02 Hormozi düzeni"
+      "yeniden_yazildi": "2026-12-02 Hormozi düzeni",
+      "gorsel_duzeni": "dogal (2026-12-02)"
     }
   ],
   "gonderilen_uyarilar": []
