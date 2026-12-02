@@ -60,15 +60,25 @@ aciklama:
   motor: claude_abonelik     # claude_abonelik (Claude aboneliği) | api (ayrı ücretli API anahtarı)
   model: claude-sonnet-5-5
   dil: tr
-  ton: "profesyonel, sade, bir meslektaşa konuşur gibi"
-  min_karakter: 350
-  max_karakter: 900
+  ton: "sade, net, bir meslektaşa konuşur gibi; kısa cümle"
+  # 2026-12-02 Hormozi düzeni (kullanıcı: "yazılar uzun, düzen yok"): kısa metin, her gün ayrı tür.
+  # Türlerin tarifi src/aciklama.py > TURLER. Soru türü en fazla 300 karakter.
+  gun_turleri:
+    pazartesi: ders      # dekoratöre tek pratik ders, render örnek
+    sali: karar          # renderdaki tek tasarım kararı
+    carsamba: soru       # stand firmalarına tek soru, konuşma başlatır
+    persembe: karar
+    cuma: teklif         # haftanın tek açık teklifi + kolay çağrı
+  min_karakter: 150
+  max_karakter: 500
+  ilk_satir_max: 80        # kanca: LinkedIn "devamını gör"den önce görünen kısım
   gorsel_sayisi: 4           # Claude'a gösterilecek en fazla görsel
   onceki_aciklama_sayisi: 10
-  emoji_max: 1
+  emoji_max: 0
   # Hedef kitle LinkedIn'de stand üreticisi / dekoratör firmalar (freelance tasarım desteği).
-  cagri: "Fuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz."
-  etiket_sayisi: 4
+  # Sabit çağrı kaldırıldı: çağrı yalnız cuma teklifinde ve çarşamba sorusunda, her seferinde farklı.
+  cagri: ""
+  etiket_sayisi: 3
   sabit_etiketler: ["#fuarstandı", "#standtasarımı"]
   etiket_havuzu: ["#exhibitiondesign", "#standdesign", "#3dtasarım", "#fuar", "#exhibitionstand"]
   proje_etiket_onerileri: ["#ahşapstand", "#modülerstand", "#maximastand"]
@@ -76,7 +86,9 @@ aciklama:
   # kelimeler GIZLI_YASAKLI gizli değerinden (virgülle ayrılmış) okunur, buraya yazılmaz.
   yasakli_ifadeler: ["üretim", "üretiyoruz", "montaj", "kurulum", "anahtar teslim", "imalat",
                      "sadece tasarım", "yalnızca tasarım", "sadece 3d", "yalnızca 3d",
-                     "dm'den", "küçük bir not", "stand firmaları için"]
+                     "dm'den", "küçük bir not", "stand firmaları için",
+                     "3d stand tasarımı desteğine", "ödeme", "garanti", "iade",
+                     "göz alıcı", "fark yaratan", "etkileyici"]
 
 yayinci:
   tur: buffer

@@ -13,7 +13,12 @@
 Pzt 09-10, Sal 08:30-09:30, Çar 12-13, Per 08:30-09:30, Cum 10-11 (İstanbul). Haftada 5.
 
 ## Kurallar
-- Hedef kitle: stand üreticisi / dekoratör firmalar. Metin "biz" dili, 350-900 karakter, 4 etiket.
+- Hedef kitle: stand üreticisi / dekoratör firmalar. Metin "biz" dili, 150-500 karakter, 3 etiket.
+- Hormozi düzeni (2026-12-02, kullanıcı: "yazılar uzun, düzen yok"): her gün ayrı tür.
+  Pzt DERS (dekoratöre tek pratik ders), Sal ve Per TEK KARAR (renderdaki tek tasarım kararı),
+  Çar SORU (stand firmalarına tek soru, en fazla 300 karakter), Cum TEKLİF (haftanın tek açık teklifi).
+  İlk satır en fazla 80 karakterlik kanca, emoji yok, sabit kapanış cümlesi yok.
+  Metin okuyanın işini anlatır, render kanıttır. Haftalık ölçüm ve karar kuralı: MUSTERI_RUTINI.md.
 - Üretim konusu ne vaat ne inkar edilir. Kullanıcının çalıştığı firmanın adı asla geçmez
   (yasaklı ifadelerde ayrıca kapı var).
 - Onay modu açık: Buffer'da taslak. Kapatmak: `onay_modu: false`.
