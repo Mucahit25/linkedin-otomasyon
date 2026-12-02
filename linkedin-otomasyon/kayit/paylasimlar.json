@@ -212,19 +212,20 @@
           "hash": "ecbbcc207d5572926a3de4f7bcdc19f510f8b15e8a35a6cfed8c35ca45d33c4e"
         }
       ],
-      "durum": "planlandi",
-      "buffer_post_id": "6b07e7687cb39d7aa35e8a9a",
+      "durum": "taslak",
+      "buffer_post_id": "6b0fec6a9081ee1211d62ed5",
       "planlanan": "2026-12-03T06:27:00+00:00",
       "olusturma": "2026-11-26T08:01:15.023701+00:00",
-      "aciklama": "Uzun bir cephe, ritmini ilk bakışta vermezse koridorda dağılır.\n\nBu standda ince siyah çerçeveyi tek bir çizgi gibi cephe boyunca uzattık. Üstteki ızgaradan sarkan spotlar yürüyüş hattını belirliyor, logo ve ışıklı paneller de iki ucu ve ortayı ayrı ayrı işaretliyor. Koridorun her noktasından en az bir mesaj görünüyor.\n\nİçeride açık ahşap zemin ve dikey çıtalı yüzey, gri panellerin soğukluğunu dengeliyor. Solda küçük bir giriş sahnesi, ortada oturma alanı, sağda turuncu fonlu kapalı bir köşe var. Alanlar duvarla değil malzemeyle ayrıldığı için stand açık kalıyor.\n\nGeniş cepheli projelerde bölgeleri render üzerinde baştan göstermek, ekibinizin saha planını ve müşteriyle yapacağı yerleşim görüşmesini çok daha rahat yönetmesini sağlıyor.\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.",
+      "aciklama": "Uzun bir standda marka adı tek yerde durursa yarısı görünmez.\n\nCephe boyunca markayı üç noktaya yerleştirdik: sol uç, orta ve sağ uç. Koridorun hangi yanından gelinirse gelinsin, ad önce karşıya çıkıyor.\n\nSiyah çerçeveyi ince, camı geniş tuttuk. Logoların önünde engel yok, içerisi de dışarıdan okunuyor.\n\nMüşterinize anlatması kolay bir karar: stand her mesafeden tanınıyor.",
       "etiketler": [
         "#fuarstandı",
         "#standtasarımı",
-        "#maximastand",
-        "#standdesign"
+        "#exhibitiondesign"
       ],
-      "metin": "Uzun bir cephe, ritmini ilk bakışta vermezse koridorda dağılır.\n\nBu standda ince siyah çerçeveyi tek bir çizgi gibi cephe boyunca uzattık. Üstteki ızgaradan sarkan spotlar yürüyüş hattını belirliyor, logo ve ışıklı paneller de iki ucu ve ortayı ayrı ayrı işaretliyor. Koridorun her noktasından en az bir mesaj görünüyor.\n\nİçeride açık ahşap zemin ve dikey çıtalı yüzey, gri panellerin soğukluğunu dengeliyor. Solda küçük bir giriş sahnesi, ortada oturma alanı, sağda turuncu fonlu kapalı bir köşe var. Alanlar duvarla değil malzemeyle ayrıldığı için stand açık kalıyor.\n\nGeniş cepheli projelerde bölgeleri render üzerinde baştan göstermek, ekibinizin saha planını ve müşteriyle yapacağı yerleşim görüşmesini çok daha rahat yönetmesini sağlıyor.\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.\n\n#fuarstandı #standtasarımı #maximastand #standdesign",
-      "hazir": "hazir/07d557013a0512b4"
+      "metin": "Uzun bir standda marka adı tek yerde durursa yarısı görünmez.\n\nCephe boyunca markayı üç noktaya yerleştirdik: sol uç, orta ve sağ uç. Koridorun hangi yanından gelinirse gelinsin, ad önce karşıya çıkıyor.\n\nSiyah çerçeveyi ince, camı geniş tuttuk. Logoların önünde engel yok, içerisi de dışarıdan okunuyor.\n\nMüşterinize anlatması kolay bir karar: stand her mesafeden tanınıyor.\n\n#fuarstandı #standtasarımı #exhibitiondesign",
+      "hazir": "hazir/07d557013a0512b4",
+      "metin_turu": "karar",
+      "yeniden_yazildi": "2026-12-02 Hormozi düzeni"
     },
     {
       "proje_id": "4aabf08ea0069dff",
@@ -236,19 +237,20 @@
           "hash": "6e41b7536f83bc5829a1baebb3027a8bf816016be1181a9f6ed3f21b28875bb8"
         }
       ],
-      "durum": "planlandi",
-      "buffer_post_id": "6b09387f776ce21276f99264",
+      "durum": "taslak",
+      "buffer_post_id": "6b0fec6bde0025f0b9289743",
       "planlanan": "2026-12-04T07:59:00+00:00",
       "olusturma": "2026-11-27T07:59:44.871488+00:00",
-      "aciklama": "Dört yanı açık bir stand, güçlü bir ızgarası yoksa koridorda dağılır.\n\nBu projede siyah çerçeveyi eşit karelere böldük ve bütün yerleşimi bu düzenin üstüne oturttuk. Cephe boyunca açık kalan hatlar sayesinde iç mekân koridordan okunuyor. Üstteki iki gri kütle siluete yükseklik katıyor, ışıklı marka yazısı da köşede uzaktan görünür kalıyor.\n\nİçeride açık ahşap zemin siyah yapıyı sıcak tutuyor. Bir yanda oturma masaları, ortada bar tezgâhı, ön köşede turuncu tuğla dokulu kapalı bir görüşme alanı var. Alanları duvarla değil modül çizgisiyle ayırdık.\n\nPlanı kare modüller üzerinden göstermek, müşteriyle alan paylaşımı konuşmasını ve revizyon turlarını kısaltıyor. 📐\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.",
+      "aciklama": "Aynı hafta üç brif geldiyse, dördüncüye tasarımcı yetişmez.\n\nFuar kapıda, müşteri sunum bekliyor. Biz o sırada brifinizi alıp işe başlayabiliriz.\n\nBrifi gönderin, stand tasarımını 2-3 gün içinde teslim edelim. 3 revize dahil, ahşap ve Maxima çalışıyoruz.\n\nİsterseniz müşteriye sunacağınız 3D animasyon videosunu da hazırlarız.\n\nMesaj atın ya da yoruma \"brif\" yazın.",
       "etiketler": [
         "#fuarstandı",
         "#standtasarımı",
-        "#modülerstand",
-        "#3dtasarım"
+        "#maximastand"
       ],
-      "metin": "Dört yanı açık bir stand, güçlü bir ızgarası yoksa koridorda dağılır.\n\nBu projede siyah çerçeveyi eşit karelere böldük ve bütün yerleşimi bu düzenin üstüne oturttuk. Cephe boyunca açık kalan hatlar sayesinde iç mekân koridordan okunuyor. Üstteki iki gri kütle siluete yükseklik katıyor, ışıklı marka yazısı da köşede uzaktan görünür kalıyor.\n\nİçeride açık ahşap zemin siyah yapıyı sıcak tutuyor. Bir yanda oturma masaları, ortada bar tezgâhı, ön köşede turuncu tuğla dokulu kapalı bir görüşme alanı var. Alanları duvarla değil modül çizgisiyle ayırdık.\n\nPlanı kare modüller üzerinden göstermek, müşteriyle alan paylaşımı konuşmasını ve revizyon turlarını kısaltıyor. 📐\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.\n\n#fuarstandı #standtasarımı #modülerstand #3dtasarım",
-      "hazir": "hazir/4aabf08ea0069dff"
+      "metin": "Aynı hafta üç brif geldiyse, dördüncüye tasarımcı yetişmez.\n\nFuar kapıda, müşteri sunum bekliyor. Biz o sırada brifinizi alıp işe başlayabiliriz.\n\nBrifi gönderin, stand tasarımını 2-3 gün içinde teslim edelim. 3 revize dahil, ahşap ve Maxima çalışıyoruz.\n\nİsterseniz müşteriye sunacağınız 3D animasyon videosunu da hazırlarız.\n\nMesaj atın ya da yoruma \"brif\" yazın.\n\n#fuarstandı #standtasarımı #maximastand",
+      "hazir": "hazir/4aabf08ea0069dff",
+      "metin_turu": "teklif",
+      "yeniden_yazildi": "2026-12-02 Hormozi düzeni"
     },
     {
       "proje_id": "82b4c2a6b51b7ff0",
@@ -260,19 +262,20 @@
           "hash": "687658d59ab68f9ca0047997fad5d8e68295134c85aae34fb1b2decfd9a88057"
         }
       ],
-      "durum": "planlandi",
-      "buffer_post_id": "6b0d314a5f81e331a98d8b10",
+      "durum": "taslak",
+      "buffer_post_id": "6b0fec6b9081ee1211d62f62",
       "planlanan": "2026-12-07T06:11:00+00:00",
       "olusturma": "2026-11-30T08:18:01.355197+00:00",
-      "aciklama": "Yüksek bir fuar salonunda stand, tavanını kendisi kurarsa ölçeğini bulur.\n\nBurada beyaz tavan plakalarını salonun koyu çelik kafesinden bilinçli olarak ayırdık. Gömme spotlu bu alçak plakalar, altındaki alanı salondan ayrı bir hacim gibi okutuyor. Plakaların yükseklik farkı da cepheyi tek bir uzun blok olmaktan çıkarıp üç ayrı durağa bölüyor.\n\nSiyah ince kolonlar bu ritmi dikey olarak tekrar ediyor. Açık ahşap zemin ve taş dokulu yüzeyler beyazı sıcak tutuyor, yeşil duvar ise tek canlı renk olarak orta bölümü işaretliyor. Oturma grubu cephenin arkasında kalıyor, koridordan bakan biri alanın derinliğini önden okuyabiliyor.\n\nYüksek tavanlı salonlarda tavan kurgusunu render üzerinde baştan göstermek, müşterinin standı salon içinde nasıl duracağını toplantıda görmesini sağlıyor.\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.",
+      "aciklama": "Müşteriye kuşbakışı değil, koridordan göz hizasında render gösterin.\n\nKuşbakışı plan düzenli durur ama ziyaretçi standı oradan görmez. Karar veren de kendini ziyaretçinin yerine koyunca daha hızlı karar verir.\n\nBu görseli koridor hizasından, uzun kenara açılı aldık. Cephe, giriş ve oturma alanı tek karede okunuyor.\n\nYarın sunumun ilk görselini koridorun köşesinden, göz hizasında seçin.",
       "etiketler": [
         "#fuarstandı",
         "#standtasarımı",
-        "#fuar",
-        "#exhibitiondesign"
+        "#fuartasarımı"
       ],
-      "metin": "Yüksek bir fuar salonunda stand, tavanını kendisi kurarsa ölçeğini bulur.\n\nBurada beyaz tavan plakalarını salonun koyu çelik kafesinden bilinçli olarak ayırdık. Gömme spotlu bu alçak plakalar, altındaki alanı salondan ayrı bir hacim gibi okutuyor. Plakaların yükseklik farkı da cepheyi tek bir uzun blok olmaktan çıkarıp üç ayrı durağa bölüyor.\n\nSiyah ince kolonlar bu ritmi dikey olarak tekrar ediyor. Açık ahşap zemin ve taş dokulu yüzeyler beyazı sıcak tutuyor, yeşil duvar ise tek canlı renk olarak orta bölümü işaretliyor. Oturma grubu cephenin arkasında kalıyor, koridordan bakan biri alanın derinliğini önden okuyabiliyor.\n\nYüksek tavanlı salonlarda tavan kurgusunu render üzerinde baştan göstermek, müşterinin standı salon içinde nasıl duracağını toplantıda görmesini sağlıyor.\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.\n\n#fuarstandı #standtasarımı #fuar #exhibitiondesign",
-      "hazir": "hazir/82b4c2a6b51b7ff0"
+      "metin": "Müşteriye kuşbakışı değil, koridordan göz hizasında render gösterin.\n\nKuşbakışı plan düzenli durur ama ziyaretçi standı oradan görmez. Karar veren de kendini ziyaretçinin yerine koyunca daha hızlı karar verir.\n\nBu görseli koridor hizasından, uzun kenara açılı aldık. Cephe, giriş ve oturma alanı tek karede okunuyor.\n\nYarın sunumun ilk görselini koridorun köşesinden, göz hizasında seçin.\n\n#fuarstandı #standtasarımı #fuartasarımı",
+      "hazir": "hazir/82b4c2a6b51b7ff0",
+      "metin_turu": "ders",
+      "yeniden_yazildi": "2026-12-02 Hormozi düzeni"
     },
     {
       "proje_id": "190b7afd69816587",
@@ -284,19 +287,20 @@
           "hash": "2b462bff80483d39ef0e526e859e2f277c96abcbc3dc0078a2d8386944295e28"
         }
       ],
-      "durum": "planlandi",
-      "buffer_post_id": "6b0e8ec5f9bc60f54285ed85",
+      "durum": "taslak",
+      "buffer_post_id": "6b0fec6cde0025f0b928983e",
       "planlanan": "2026-12-08T05:39:00+00:00",
       "olusturma": "2026-12-01T09:09:08.191863+00:00",
-      "aciklama": "Tek bir ışık çizgisi, standın bütün hacmini çizebilir.\n\nBu projede yeşil hattı çerçevenin üst kenarından başlatıp kolonlardan geçirdik, zemindeki siyah-beyaz karoların çevresinde kapattık. Koyu salon zemininde stand sınırı net okunuyor, kalabalık koridorda gözün standı bulması için ek bir yüzeye gerek kalmıyor.\n\nÇizginin içinde kalan alan bilinçli olarak sakin. Dikey ahşap kolon ve taş dokulu çıtalı yüzey beyaz kütleyi sıcak tutuyor, üstteki rafta sıralanan bitkiler ağır siyah çerçeveyi hafifletiyor. Köşedeki yüksek panel ise iki yönden gelen ziyaretçiye aynı anda görünüyor. Önde alçak bir karşılama tezgâhı, arkada oturma noktası var.\n\nTek renkli bir çizgiyi baştan sona tutarlı kullanmak, render sunumunda müşteriye stand sınırını ve görünürlüğü ayrıca anlatma ihtiyacını azaltıyor. 💡\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.",
+      "aciklama": "Koyu fuar salonunda standın sınırını tek bir ışık çizgisi çiziyor.\n\nYeşil hattı zemin kenarından başlatıp üst çerçevenin çevresinden dolaştırdık. Stand, koyu zeminden ve komşu standlardan net ayrılıyor.\n\nTek çizgi hem alanı hem silueti anlatıyor. Müşterinize ayrıca açıklama yapmadan \"burası bizim alanımız\" dedirtiyor.",
       "etiketler": [
         "#fuarstandı",
         "#standtasarımı",
-        "#köşestand",
-        "#exhibitionstand"
+        "#ledaydınlatma"
       ],
-      "metin": "Tek bir ışık çizgisi, standın bütün hacmini çizebilir.\n\nBu projede yeşil hattı çerçevenin üst kenarından başlatıp kolonlardan geçirdik, zemindeki siyah-beyaz karoların çevresinde kapattık. Koyu salon zemininde stand sınırı net okunuyor, kalabalık koridorda gözün standı bulması için ek bir yüzeye gerek kalmıyor.\n\nÇizginin içinde kalan alan bilinçli olarak sakin. Dikey ahşap kolon ve taş dokulu çıtalı yüzey beyaz kütleyi sıcak tutuyor, üstteki rafta sıralanan bitkiler ağır siyah çerçeveyi hafifletiyor. Köşedeki yüksek panel ise iki yönden gelen ziyaretçiye aynı anda görünüyor. Önde alçak bir karşılama tezgâhı, arkada oturma noktası var.\n\nTek renkli bir çizgiyi baştan sona tutarlı kullanmak, render sunumunda müşteriye stand sınırını ve görünürlüğü ayrıca anlatma ihtiyacını azaltıyor. 💡\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.\n\n#fuarstandı #standtasarımı #köşestand #exhibitionstand",
-      "hazir": "hazir/190b7afd69816587"
+      "metin": "Koyu fuar salonunda standın sınırını tek bir ışık çizgisi çiziyor.\n\nYeşil hattı zemin kenarından başlatıp üst çerçevenin çevresinden dolaştırdık. Stand, koyu zeminden ve komşu standlardan net ayrılıyor.\n\nTek çizgi hem alanı hem silueti anlatıyor. Müşterinize ayrıca açıklama yapmadan \"burası bizim alanımız\" dedirtiyor.\n\n#fuarstandı #standtasarımı #ledaydınlatma",
+      "hazir": "hazir/190b7afd69816587",
+      "metin_turu": "karar",
+      "yeniden_yazildi": "2026-12-02 Hormozi düzeni"
     },
     {
       "proje_id": "82ea630c31241e19",
@@ -309,18 +313,19 @@
         }
       ],
       "durum": "taslak",
-      "buffer_post_id": "6b0fe02dec574953dbaf03ed",
+      "buffer_post_id": "6b0fec6d29a622a20f4d5812",
       "planlanan": "2026-12-09T12:35:00+03:00",
       "olusturma": "2026-12-02T09:08:42.957776+00:00",
-      "aciklama": "Köşeyi kapatmak yerine açık bırakınca stand koridora kendini gösteriyor.\n\nBeyaz kütlenin köşesini boş tutup bütün ağırlığı tek bir geniş ahşap kolona verdik. Kolonun içindeki yeşil raflar, ziyaretçinin yaklaşırken gördüğü ilk sergileme noktası oluyor. Ahşap beyazın yanında sıcak bir odak kuruyor.\n\nSağ cephedeki kemerli nişler aynı yeşil rafları tekrar ediyor, üstteki manzara görseli bakışı yukarı taşıyor. Solda eğimli çıtalı kenar ve alçak karşılama tezgâhı içeri yönlendiriyor, bitkiler beyaz yüzeyleri yumuşatıyor.\n\nKöşe projelerinde kurguyu tek güçlü bir elemanın etrafında toplamak, sunumda müşteriye anlatılacak odağı baştan veriyor.\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.",
+      "aciklama": "Sunum sabahı gelen revizyon, planı en çok bozan revizyondur.\n\nMarka adı cephede birkaç yerde geçince tek bir değişiklik birkaç yüzeyi birden etkiliyor.\n\nSiz son dakika isteklerinde en çok neyle uğraşıyorsunuz: logo yeri, renk mi, yoksa yerleşim mi?",
       "etiketler": [
         "#fuarstandı",
         "#standtasarımı",
-        "#standdesign",
-        "#3dtasarım"
+        "#modülerstand"
       ],
-      "metin": "Köşeyi kapatmak yerine açık bırakınca stand koridora kendini gösteriyor.\n\nBeyaz kütlenin köşesini boş tutup bütün ağırlığı tek bir geniş ahşap kolona verdik. Kolonun içindeki yeşil raflar, ziyaretçinin yaklaşırken gördüğü ilk sergileme noktası oluyor. Ahşap beyazın yanında sıcak bir odak kuruyor.\n\nSağ cephedeki kemerli nişler aynı yeşil rafları tekrar ediyor, üstteki manzara görseli bakışı yukarı taşıyor. Solda eğimli çıtalı kenar ve alçak karşılama tezgâhı içeri yönlendiriyor, bitkiler beyaz yüzeyleri yumuşatıyor.\n\nKöşe projelerinde kurguyu tek güçlü bir elemanın etrafında toplamak, sunumda müşteriye anlatılacak odağı baştan veriyor.\n\nFuar projelerinizde 3D stand tasarımı desteğine ihtiyacınız olursa mesaj atabilirsiniz.\n\n#fuarstandı #standtasarımı #standdesign #3dtasarım",
-      "hazir": "hazir/82ea630c31241e19"
+      "metin": "Sunum sabahı gelen revizyon, planı en çok bozan revizyondur.\n\nMarka adı cephede birkaç yerde geçince tek bir değişiklik birkaç yüzeyi birden etkiliyor.\n\nSiz son dakika isteklerinde en çok neyle uğraşıyorsunuz: logo yeri, renk mi, yoksa yerleşim mi?\n\n#fuarstandı #standtasarımı #modülerstand",
+      "hazir": "hazir/82ea630c31241e19",
+      "metin_turu": "soru",
+      "yeniden_yazildi": "2026-12-02 Hormozi düzeni"
     }
   ],
   "gonderilen_uyarilar": []
