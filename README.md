@@ -14,14 +14,13 @@ Pzt 09-10, Sal 08:30-09:30, Çar 12-13, Per 08:30-09:30, Cum 10-11 (İstanbul). 
 
 ## Kurallar
 - Hedef kitle: stand üreticisi / dekoratör firmalar. Metin "biz" dili, 150-500 karakter, 3 etiket.
-- Hormozi + Dolunay düzeni (2026-12-02; kullanıcı: "yazılar uzun, düzen yok", sonra "Dolunay gibi ilerleyelim"):
-  her gün ayrı tür. Pzt GÜNDEM (Tüyap fuar takviminden önümüzdeki 60 günün fuarları, `src/gundem.py`;
-  takvim okunamazsa o gün DERS), Sal TEK KARAR, Çar SORU (en fazla 360 karakter), Per DERS (tek pratik tavsiye),
-  Cum TEKLİF. Dolunay'ın "X ve LinkedIn Yazarı"ndan alındı: gündem araştırması + kalite kapısı.
-- Kalite kapısı: ayrı bir Claude çağrısı her metni 1-10 puanlar (ölçüt Hormozi kısalığı). 7 altı bir kez
-  yeniden yazılır, iyisi kalır; yine 6 altıysa o gönderi hazırlanmaz ve mail gelir. Puan ve kaynak
-  önizleme mailinde ve kayıtta görünür. Bu bilgisayardaki Claude'da internet araması yok, bu yüzden
-  gündem kaynağı Tüyap'ın herkese açık takvimi (anahtar, hesap ve ücret yok).
+- Hormozi düzeni (2026-12-02, kullanıcı: "yazılar uzun, düzen yok"): her gün ayrı tür.
+  Pzt DERS (dekoratöre tek pratik ders), Sal ve Per TEK KARAR (renderdaki tek tasarım kararı),
+  Çar SORU (stand firmalarına tek soru, en fazla 360 karakter), Cum TEKLİF (haftanın tek açık teklifi).
+  Dolunay'ın Pazartesi fuar gündemi aynı akşam denendi, kullanıcı "Hormozi'ye geri dönelim" dedi, kaldırıldı.
+- Kalite kapısı (Dolunay'ın sisteminden kalan tek parça): ayrı bir Claude çağrısı her metni 1-10 puanlar
+  (ölçüt Hormozi kısalığı). 7 altı bir kez yeniden yazılır, iyisi kalır; yine 6 altıysa o gönderi
+  hazırlanmaz ve mail gelir. Puan önizleme mailinde ve kayıtta görünür.
   İlk satır en fazla 80 karakterlik kanca, emoji yok, sabit kapanış cümlesi yok.
   Metin okuyanın işini anlatır, render kanıttır. Haftalık ölçüm ve karar kuralı: MUSTERI_RUTINI.md.
 - Üretim konusu ne vaat ne inkar edilir. Kullanıcının çalıştığı firmanın adı asla geçmez

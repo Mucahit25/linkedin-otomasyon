@@ -68,13 +68,13 @@ aciklama:
   ton: "sade, net, bir meslektaşa konuşur gibi; kısa cümle"
   # 2026-12-02 Hormozi düzeni (kullanıcı: "yazılar uzun, düzen yok"): kısa metin, her gün ayrı tür.
   # Türlerin tarifi src/aciklama.py > TURLER. Soru türü en fazla 300 karakter.
-  # 2026-12-02 kullanıcı: "Dolunay gibi ilerleyelim": Dolunay'ın X ve LinkedIn Yazarı gibi
-  # Pazartesi internetten gündem araştırması, Perşembe pratik tavsiye; her metne kalite puanı.
+  # 2026-12-02 akşam: Dolunay'ın gündem düzeni denendi, kullanıcı "Hormozi'ye geri dönelim" dedi.
+  # Dolunay'dan yalnız kalite puanı kaldı.
   gun_turleri:
-    pazartesi: gundem    # yaklaşan fuarlar / sektör haberi, internetten araştırılır
+    pazartesi: ders      # dekoratöre tek pratik ders, render örnek
     sali: karar          # renderdaki tek tasarım kararı
     carsamba: soru       # stand firmalarına tek soru, konuşma başlatır
-    persembe: ders       # dekoratöre tek pratik tavsiye, render örnek
+    persembe: karar
     cuma: teklif         # haftanın tek açık teklifi + kolay çağrı
   kalite_kapisi: true      # ayrı bir çağrı metni 1-10 puanlar (Dolunay'ın kalite kapısı, ölçüt Hormozi)
   kalite_esigi: 7          # altı bir kez yeniden yazılır

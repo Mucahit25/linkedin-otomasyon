@@ -215,7 +215,6 @@ class Tur:
             "metin": sonuc["metin"],
             "metin_turu": sonuc.get("tur"),
             "puan": sonuc.get("puan"),
-            "kaynaklar": sonuc.get("kaynaklar") or [],
             "hazir": hazir_klasor.relative_to(self.kok).as_posix(),
         })
         sha = self.kaydi_yaz(f"linkedin: {proje.ad} hazırlandı [skip ci]", ekstra=[hazir_klasor])
@@ -255,8 +254,6 @@ class Tur:
         sonuc = sonuc or {}
         if sonuc.get("puan") is not None:
             satirlar.append(f"Kalite puanı: {sonuc['puan']}/10")
-        if sonuc.get("kaynaklar"):
-            satirlar.append("Gündem kaynakları: " + ", ".join(sonuc["kaynaklar"][:3]))
         if not_:
             satirlar.append(not_)
         elif self.taslak_modu:
