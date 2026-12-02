@@ -28,7 +28,8 @@ paylasim:
   min_sure_saat: 3
   carousel_max: 9
   siralama: en_eski_once
-  onay_modu: true          # true: Buffer'da taslak açılır, sen onaylarsın. false: doğrudan planlanır.
+  onay_modu: false         # true: Buffer'da taslak açılır, sen onaylarsın. false: doğrudan planlanır.
+                           # 2026-12-02 kullanıcı: "artık onaya gerek yok, Hormozi'ye göre yönet".
 
 klasorler:                 # linkedin-otomasyon/ klasörüne göre yollar
   renderlar: renderlar

@@ -6,8 +6,8 @@
 >
 > **Gerisi otomatik:** Bilgisayar her gün (ve her açılışta) yeni renderları GitHub'a gönderir.
 > GitHub hemen ve her sabah çalışır: görseli 4:5 yapar, logoyu ekler, LinkedIn metnini yazar,
-> hafta içi her güne 1 paylaşım olacak şekilde Buffer'a **taslak** koyar, sana mail atar.
-> Sen Buffer'da taslağa bakıp onaylarsın. Hiçbir render iki kez paylaşılmaz.
+> hafta içi her güne 1 paylaşım olacak şekilde Buffer'da **planlar**, sana mail atar.
+> Onay gerekmez (2026-12-02'den beri). Hiçbir render iki kez paylaşılmaz.
 
 ## Saatler (config.yaml > paylasim)
 Pzt 09-10, Sal 08:30-09:30, Çar 12-13, Per 08:30-09:30, Cum 10-11 (İstanbul). Haftada 5.
@@ -21,7 +21,8 @@ Pzt 09-10, Sal 08:30-09:30, Çar 12-13, Per 08:30-09:30, Cum 10-11 (İstanbul). 
   Metin okuyanın işini anlatır, render kanıttır. Haftalık ölçüm ve karar kuralı: MUSTERI_RUTINI.md.
 - Üretim konusu ne vaat ne inkar edilir. Kullanıcının çalıştığı firmanın adı asla geçmez
   (yasaklı ifadelerde ayrıca kapı var).
-- Onay modu açık: Buffer'da taslak. Kapatmak: `onay_modu: false`.
+- Onay modu KAPALI (2026-12-02, kullanıcı: "artık onaya gerek yok"): gönderiler Buffer'da doğrudan planlanır.
+  Yeniden açmak: `onay_modu: true`.
 - Metinler arka arkaya aynı kalıba düşmesin: açılış türü değişir, "küçük bir not" gibi kalıplar
   yasak, sektör yalnız bilgi notunda ya da görselde kesinse yazılır (2026-11-23 ilk taslaklarda
   hepsi aynı kalıptaydı, düzeltildi).
