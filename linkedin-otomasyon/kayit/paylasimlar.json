@@ -267,7 +267,7 @@
           "hash": "687658d59ab68f9ca0047997fad5d8e68295134c85aae34fb1b2decfd9a88057"
         }
       ],
-      "durum": "planlandi",
+      "durum": "paylasildi",
       "buffer_post_id": "6b10141dec24354a478c58a2",
       "planlanan": "2026-12-07T06:11:00+00:00",
       "olusturma": "2026-11-30T08:18:01.355197+00:00",
@@ -281,7 +281,8 @@
       "hazir": "hazir/82b4c2a6b51b7ff0",
       "metin_turu": "ders",
       "yeniden_yazildi": "2026-12-02 Hormozi düzeni",
-      "gorsel_duzeni": "dogal (2026-12-02)"
+      "gorsel_duzeni": "dogal (2026-12-02)",
+      "paylasilma": "2026-12-07T06:11:00+00:00"
     },
     {
       "proje_id": "190b7afd69816587",
@@ -295,7 +296,7 @@
       ],
       "durum": "planlandi",
       "buffer_post_id": "6b10141eec24354a478c590d",
-      "planlanan": "2026-12-08T05:39:00+00:00",
+      "planlanan": "2026-12-14T06:20:00+00:00",
       "olusturma": "2026-12-01T09:09:08.191863+00:00",
       "aciklama": "Koyu fuar salonunda standın sınırını tek bir ışık çizgisi çiziyor.\n\nYeşil hattı zemin kenarından başlatıp üst çerçevenin çevresinden dolaştırdık. Stand, koyu zeminden ve komşu standlardan net ayrılıyor.\n\nTek çizgi hem alanı hem silueti anlatıyor. Müşterinize ayrıca açıklama yapmadan \"burası bizim alanımız\" dedirtiyor.\n\nStand tasarımının yanında, müşterinize sunacağınız 3D animasyon videosunu da hazırlıyoruz.",
       "etiketler": [
