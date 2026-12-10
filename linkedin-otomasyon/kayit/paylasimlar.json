@@ -437,6 +437,31 @@
       "metin_turu": "soru",
       "puan": 7,
       "hazir": "hazir/ebc3d940d070b3f2"
+    },
+    {
+      "proje_id": "1a64d0aa6449fec9",
+      "ad": "HB_Club_r_03_fuar.jpg",
+      "tur": "tekli",
+      "gorseller": [
+        {
+          "ad": "HB_Club_r_03_fuar.jpg",
+          "hash": "623b00fb2eb5b2b328847deb0fb458beba95efca21cd0eba29599824ad4b604f"
+        }
+      ],
+      "durum": "gonderiliyor",
+      "buffer_post_id": null,
+      "planlanan": "2026-12-17T09:13:00+03:00",
+      "olusturma": "2026-12-10T08:52:14.827196+00:00",
+      "aciklama": "Köşe kolonu dolu olursa stand koridora sırtını döner.\n\nKöşelere kafes kolon koyduk. Yapıyı çerçeveliyorlar ama içeriyi kapatmıyorlar.\n\nKoridordan yan yan geçen biri de ürünü ve girişi görüyor. Müşteriniz \"içerisi kapalı mı durur\" diye sormuyor.\n\nStand tasarımıyla birlikte müşteriye göstereceğiniz 3D animasyon videosunu da hazırlıyoruz.",
+      "etiketler": [
+        "#fuarstandı",
+        "#standtasarımı",
+        "#ayakkabı"
+      ],
+      "metin": "Köşe kolonu dolu olursa stand koridora sırtını döner.\n\nKöşelere kafes kolon koyduk. Yapıyı çerçeveliyorlar ama içeriyi kapatmıyorlar.\n\nKoridordan yan yan geçen biri de ürünü ve girişi görüyor. Müşteriniz \"içerisi kapalı mı durur\" diye sormuyor.\n\nStand tasarımıyla birlikte müşteriye göstereceğiniz 3D animasyon videosunu da hazırlıyoruz.\n\n#fuarstandı #standtasarımı #ayakkabı",
+      "metin_turu": "karar",
+      "puan": 7,
+      "hazir": "hazir/1a64d0aa6449fec9"
     }
   ],
   "gonderilen_uyarilar": []
