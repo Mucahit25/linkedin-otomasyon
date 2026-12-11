@@ -62,8 +62,11 @@ gorsel:
 
 aciklama:
   platform: linkedin
-  motor: claude_abonelik     # claude_abonelik (Claude aboneliği) | api (ayrı ücretli API anahtarı)
-  model: claude-sonnet-5-5
+  # 2026-12-11: önce Claude API (Ultra üyeliğin aylık 200$ API kredisi, GitHub gizli değeri ANTHROPIC_API_KEY);
+  # API olmazsa yedek_abonelik ile aynı istek Claude aboneliğiyle (CLAUDE_CODE_OAUTH_TOKEN) tekrarlanır.
+  motor: api                 # api (önce API, sonra abonelik yedeği) | claude_abonelik (yalnız abonelik)
+  yedek_abonelik: true
+  model: claude-opus-5-5
   dil: tr
   ton: "sade, net, bir meslektaşa konuşur gibi; kısa cümle"
   # 2026-12-02 Hormozi düzeni (kullanıcı: "yazılar uzun, düzen yok"): kısa metin, her gün ayrı tür.

@@ -1,8 +1,11 @@
 """Kalite kapısı (Dolunay'ın sisteminden, 2026-12-02) ve Hormozi gün düzeni."""
 from __future__ import annotations
 
+import json
 from datetime import datetime, timezone
+from types import SimpleNamespace
 
+import anthropic
 import pytest
 import yaml
 
@@ -25,7 +28,7 @@ def _sahte(monkeypatch, puanlar, metinler=None):
     puanlar = list(puanlar)
     metinler = list(metinler or [METIN, METIN + "\n\nKısa ve net."])
 
-    def cagir(model, sistem, gorseller, kullanici_metni, sema=None):
+    def cagir(ayar, sistem, gorseller, kullanici_metni, sema=None, efor=None, istemci=None):
         if sema is PUAN_SEMA:
             p = puanlar.pop(0)
             if p is None:
@@ -34,7 +37,7 @@ def _sahte(monkeypatch, puanlar, metinler=None):
         return {"aciklama": metinler.pop(0) if len(metinler) > 1 else metinler[0],
                 "proje_etiketleri": ["#ahşapstand"]}
 
-    monkeypatch.setattr(aciklama, "_abonelik_cagir", cagir)
+    monkeypatch.setattr(aciklama, "_cagir", cagir)
 
 
 PAZARTESI = datetime(2026, 12, 7, 6, 0, tzinfo=timezone.utc)
@@ -70,3 +73,87 @@ def test_puanlayici_cokerse_gonderi_durmaz(monkeypatch):
     _sahte(monkeypatch, [None])
     s = aciklama_yaz([], None, [], [], _ayar(), zaman=PERSEMBE)
     assert s["puan"] is None and "animasyon" in s["aciklama"]
+
+
+# --- 2026-12-11: önce Claude API, olmazsa abonelik yedeği ---
+
+class _SahteIstemci:
+    """Claude API istemcisini taklit eder; giden isteği saklar."""
+
+    def __init__(self, yanitlar):
+        self.yanitlar = list(yanitlar)
+        self.istekler = []
+        self.beta = SimpleNamespace(messages=SimpleNamespace(create=self._create))
+
+    def _create(self, **kw):
+        self.istekler.append(kw)
+        y = self.yanitlar.pop(0)
+        if isinstance(y, Exception):
+            raise y
+        return y
+
+
+def _yanit(veri, stop="end_turn"):
+    return SimpleNamespace(stop_reason=stop,
+                           content=[SimpleNamespace(type="text", text=json.dumps(veri, ensure_ascii=False))])
+
+
+def test_api_istegi_dogru_kurulur():
+    ayar = _ayar()["aciklama"]
+    assert ayar["motor"] == "api" and ayar["model"] == "claude-opus-5-5"
+    ist = _SahteIstemci([_yanit({"aciklama": METIN, "proje_etiketleri": []})])
+    s = aciklama._cagir(ayar, "sistem", [], "metin", istemci=ist)
+    assert s["aciklama"] == METIN
+    kw = ist.istekler[0]
+    assert kw["model"] == "claude-opus-5-5" and kw["fallbacks"] == "default"
+    assert kw["betas"] == [aciklama.FALLBACK_BETA]
+    assert kw["output_config"]["effort"] == "medium"
+    assert kw["output_config"]["format"]["schema"] is aciklama.SEMA
+    assert "temperature" not in kw and kw["messages"][-1]["role"] == "user"
+
+
+def test_puanlama_dusuk_eforla_api_den(monkeypatch):
+    ayar = _ayar()["aciklama"]
+    ist = _SahteIstemci([_yanit({"puan": 8, "gerekce": "iyi"})])
+    puan, _ = aciklama.kalite_puani(METIN, "karar", ayar, ist)
+    assert puan == 8 and ist.istekler[0]["output_config"]["effort"] == "low"
+    assert ist.istekler[0]["output_config"]["format"]["schema"] is PUAN_SEMA
+
+
+def test_api_olmazsa_abonelik_yedegi(monkeypatch):
+    ayar = _ayar()["aciklama"]
+    ist = _SahteIstemci([anthropic.AnthropicError("kredi yok")])
+    cagrilar = []
+
+    def abonelik(model, sistem, gorseller, kullanici_metni, sema=None):
+        cagrilar.append(model)
+        return {"aciklama": METIN, "proje_etiketleri": []}
+
+    monkeypatch.setattr(aciklama, "_abonelik_cagir", abonelik)
+    assert aciklama._cagir(ayar, "s", [], "m", istemci=ist)["aciklama"] == METIN
+    assert cagrilar == ["claude-opus-5-5"]
+
+
+def test_yedek_kapaliysa_api_hatasi_yukari_cikar(monkeypatch):
+    ayar = dict(_ayar()["aciklama"], yedek_abonelik=False)
+    ist = _SahteIstemci([anthropic.AnthropicError("kredi yok")])
+    monkeypatch.setattr(aciklama, "_abonelik_cagir", lambda *a, **k: pytest.fail("yedek çağrılmamalı"))
+    with pytest.raises(aciklama.ApiHatasi):
+        aciklama._cagir(ayar, "s", [], "m", istemci=ist)
+
+
+def test_red_aboneligi_denemez(monkeypatch):
+    ayar = _ayar()["aciklama"]
+    ist = _SahteIstemci([SimpleNamespace(stop_reason="refusal", content=[])])
+    monkeypatch.setattr(aciklama, "_abonelik_cagir", lambda *a, **k: pytest.fail("yedek çağrılmamalı"))
+    with pytest.raises(AciklamaHatasi, match="reddetti"):
+        aciklama._cagir(ayar, "s", [], "m", istemci=ist)
+
+
+def test_abonelik_motoru_api_yi_hic_cagirmaz(monkeypatch):
+    ayar = dict(_ayar()["aciklama"], motor="claude_abonelik")
+    ist = _SahteIstemci([])
+    monkeypatch.setattr(aciklama, "_abonelik_cagir",
+                        lambda model, sistem, g, m, sema=None: {"aciklama": METIN, "proje_etiketleri": []})
+    assert aciklama._cagir(ayar, "s", [], "m", istemci=ist)["aciklama"] == METIN
+    assert ist.istekler == []

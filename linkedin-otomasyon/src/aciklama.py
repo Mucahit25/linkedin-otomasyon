@@ -1,8 +1,10 @@
 """Claude ile Türkçe LinkedIn paylaşım metni ve etiketleri yazar.
 
 İki motor (config: aciklama.motor):
-  claude_abonelik: Claude Pro/Max aboneliği, Claude Code komut satırı üzerinden (varsayılan)
-  api:             Anthropic API anahtarı (ANTHROPIC_API_KEY), ayrı ücretli
+  api:             Anthropic API anahtarı (ANTHROPIC_API_KEY). 2026-12-11'den beri varsayılan: Ultra
+                   üyeliğin aylık 200$ API kredisi bunu karşılar. API olmazsa (kredi bitti, anahtar yok,
+                   bağlantı) yedek_abonelik açıksa aynı istek abonelikle (Claude Code) tekrarlanır.
+  claude_abonelik: Claude aboneliği, Claude Code komut satırı üzerinden (yalnız bu)
 
 Etiket düzeni (toplam config'teki etiket_sayisi, varsayılan 5):
   sabit etiketler (config) + Claude'un seçtiği 1-2 projeye özel etiket
@@ -24,6 +26,8 @@ import anthropic
 from PIL import Image
 
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
+EFOR_YAZIM = "medium"   # metin yazımı: kalite önemli
+EFOR_PUAN = "low"       # kalite puanı: kısa değerlendirme
 
 SEMA = {
     "type": "object",
@@ -57,6 +61,10 @@ SAPKASIZ = str.maketrans("âîûÂÎÛ", "aiuAIU")  # kullanıcı şapkalı harf
 
 class AciklamaHatasi(Exception):
     """Açıklama üretilemedi veya kurallara uymadı."""
+
+
+class ApiHatasi(AciklamaHatasi):
+    """Claude API yolu çalışmadı (kredi, anahtar, bağlantı, yoğunluk); abonelik yedeği denenebilir."""
 
 
 def tr_kucuk(metin: str) -> str:
@@ -263,13 +271,14 @@ cümle bulunur. Bu cümlenin varlığı için puan kırma; yalnız akışa oturm
 düzeltileceğini en fazla iki cümleyle yaz. Araç kullanma, yalnız puanla."""
 
 
-def kalite_puani(aciklama: str, tur: str, model: str) -> tuple[int, str]:
+def kalite_puani(aciklama: str, tur: str, ayar: dict, istemci=None) -> tuple[int, str]:
     """Kalite kapısı (Dolunay'ın sisteminden, 2026-12-02): (puan 1-10, gerekçe). Puanlayıcı
     çökerse (-1, ...) döner; çağıran bunu geçiş sayar (kapı çökünce gönderi durmaz)."""
     t = TURLER.get(tur, TURLER["karar"])
     sistem = f"{PUAN_OLCUTU}\n\nBugünün türü: {t['ad']}\n{t['tarif']}"
     try:
-        s = _abonelik_cagir(model, sistem, [], f"Puanlanacak metin:\n{aciklama}", sema=PUAN_SEMA)
+        s = _cagir(ayar, sistem, [], f"Puanlanacak metin:\n{aciklama}", sema=PUAN_SEMA,
+                   efor=EFOR_PUAN, istemci=istemci)
         puan = int(s.get("puan", 0))
     except (AciklamaHatasi, ValueError, TypeError):
         return -1, "puanlanamadı"
@@ -365,26 +374,73 @@ def _abonelik_cagir(model: str, sistem: str, gorseller: list[Path], kullanici_me
     return yapili
 
 
-def _claude_cagir(istemci, model: str, sistem: str, mesajlar: list) -> dict:
-    yanit = istemci.beta.messages.create(
-        model=model,
-        max_tokens=16000,
-        betas=[FALLBACK_BETA],
-        fallbacks="default",
-        output_config={"effort": "medium",
-                       "format": {"type": "json_schema", "schema": SEMA}},
-        system=sistem,
-        messages=mesajlar,
-    )
+def _api_cagir(model: str, sistem: str, gorseller: list[Path], kullanici_metni: str,
+               sema: dict | None = None, efor: str = EFOR_YAZIM, istemci=None) -> dict:
+    """Claude API ile (ANTHROPIC_API_KEY) yapılı yanıt alır. API'nin kendi sorunları ApiHatasi
+    olur (yedek denenebilir); Claude'un reddi düz AciklamaHatasi'dır (yedek denenmez)."""
+    icerik = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                           "data": _kucuk_kopya_b64(y)}} for y in gorseller]
+    icerik.append({"type": "text", "text": kullanici_metni})
+    try:
+        istemci = istemci or anthropic.Anthropic()
+        yanit = istemci.beta.messages.create(
+            model=model,
+            max_tokens=16000,
+            betas=[FALLBACK_BETA],
+            fallbacks="default",
+            output_config={"effort": efor,
+                           "format": {"type": "json_schema", "schema": sema or SEMA}},
+            system=sistem,
+            messages=[{"role": "user", "content": icerik}],
+        )
+    except anthropic.AuthenticationError as e:
+        raise ApiHatasi("Anthropic anahtarı geçersiz ya da yok.") from e
+    except anthropic.PermissionDeniedError as e:
+        raise ApiHatasi("Anthropic hesabı bu işlem için yetkili değil (kredi bitmiş olabilir).") from e
+    except anthropic.BadRequestError as e:
+        mesaj = str(getattr(e, "message", e))
+        if "credit" in mesaj.lower() or "balance" in mesaj.lower():
+            raise ApiHatasi("Anthropic API kredisi bitmiş.") from e
+        raise ApiHatasi(f"Claude API isteği reddetti: {mesaj[:300]}") from e
+    except anthropic.RateLimitError as e:
+        raise ApiHatasi("Claude API şu an yoğun, istek sınırına takıldı.") from e
+    except anthropic.APIStatusError as e:
+        raise ApiHatasi(f"Claude API hatası ({e.status_code}).") from e
+    except anthropic.APIConnectionError as e:
+        raise ApiHatasi("Claude API'ye bağlanılamadı (internet sorunu).") from e
+    except anthropic.AnthropicError as e:  # anahtar hiç yoksa istemci kurulurken düşer
+        raise ApiHatasi(f"Claude API kullanılamadı: {e}") from e
     if yanit.stop_reason == "refusal":
         raise AciklamaHatasi("Claude bu görseller için açıklama yazmayı reddetti.")
     if yanit.stop_reason == "max_tokens":
-        raise AciklamaHatasi("Claude'un yanıtı yarıda kesildi.")
+        raise ApiHatasi("Claude'un yanıtı yarıda kesildi.")
     metin = next((b.text for b in yanit.content if b.type == "text"), "")
     try:
         return json.loads(metin)
     except json.JSONDecodeError as e:
-        raise AciklamaHatasi(f"Claude'un yanıtı okunamadı: {e}") from e
+        raise ApiHatasi(f"Claude'un yanıtı okunamadı: {e}") from e
+
+
+def _cagir(ayar: dict, sistem: str, gorseller: list[Path], kullanici_metni: str,
+           sema: dict | None = None, efor: str = EFOR_YAZIM, istemci=None) -> dict:
+    """Motor seçimi. 'api': önce API, API olmazsa (ve yedek_abonelik açıksa) abonelik."""
+    motor = ayar.get("motor", "api")
+    model = ayar["model"]
+    if motor == "claude_abonelik":
+        return _abonelik_cagir(model, sistem, gorseller, kullanici_metni, sema=sema)
+    if motor != "api":
+        raise AciklamaHatasi(f"Bilinmeyen açıklama motoru: {motor}")
+    try:
+        return _api_cagir(model, sistem, gorseller, kullanici_metni, sema=sema, efor=efor,
+                          istemci=istemci)
+    except ApiHatasi as e:
+        if not ayar.get("yedek_abonelik", True):
+            raise
+        print(f"Claude API olmadı ({e}); abonelikle deneniyor.")
+        try:
+            return _abonelik_cagir(model, sistem, gorseller, kullanici_metni, sema=sema)
+        except AciklamaHatasi as e2:
+            raise AciklamaHatasi(f"{e} Abonelik yedeği de olmadı: {e2}") from e2
 
 
 def aciklama_yaz(gorseller: list[Path], bilgi: str | None, onceki_aciklamalar: list[str],
@@ -397,7 +453,6 @@ def aciklama_yaz(gorseller: list[Path], bilgi: str | None, onceki_aciklamalar: l
     sistem = _sistem_metni(ayar, tum_ayar["hesap"], tur)
     secili = gorseller[: int(ayar.get("gorsel_sayisi", 4))]
     metin = _kullanici_metni(bilgi, onceki_aciklamalar, ayar, len(gorseller))
-    motor = ayar.get("motor", "claude_abonelik")
 
     def duzeltme(onceki: dict, hatalar: list[str]) -> str:
         return ("Önceki denemen kurallara uymadı:\n"
@@ -406,49 +461,16 @@ def aciklama_yaz(gorseller: list[Path], bilgi: str | None, onceki_aciklamalar: l
                 + "\nKurallara uyan yeni bir açıklama yaz.")
 
     puan = None
-    try:
-        if motor == "claude_abonelik":
-            sonuc = _abonelik_cagir(ayar["model"], sistem, secili, metin)
-            hatalar = kural_hatalari(sonuc.get("aciklama", ""), ayar, tur)
-            if hatalar:  # bir kez, hatayı söyleyerek yeniden dene
-                sonuc = _abonelik_cagir(ayar["model"], sistem, secili,
-                                        metin + "\n\n" + duzeltme(sonuc, hatalar))
-                hatalar = kural_hatalari(sonuc.get("aciklama", ""), ayar, tur)
-            if not hatalar and ayar.get("kalite_kapisi", True):
-                sonuc, puan = _kalite_kapisi(sonuc, ayar, tur, sistem, secili, metin)
-        elif motor == "api":
-            istemci = istemci or anthropic.Anthropic()
-            icerik = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
-                                                   "data": _kucuk_kopya_b64(y)}} for y in secili]
-            mesajlar = [{"role": "user", "content": [*icerik, {"type": "text", "text": metin}]}]
-            sonuc = _claude_cagir(istemci, ayar["model"], sistem, mesajlar)
-            hatalar = kural_hatalari(sonuc.get("aciklama", ""), ayar, tur)
-            if hatalar:
-                mesajlar += [
-                    {"role": "assistant", "content": json.dumps(sonuc, ensure_ascii=False)},
-                    {"role": "user", "content": duzeltme(sonuc, hatalar)},
-                ]
-                sonuc = _claude_cagir(istemci, ayar["model"], sistem, mesajlar)
-                hatalar = kural_hatalari(sonuc.get("aciklama", ""), ayar, tur)
-        else:
-            raise AciklamaHatasi(f"Bilinmeyen açıklama motoru: {motor}")
-        if hatalar:
-            raise AciklamaHatasi("Açıklama iki denemede de kurallara uymadı: " + " ".join(hatalar))
-    except anthropic.AuthenticationError as e:
-        raise AciklamaHatasi("Anthropic anahtarı geçersiz.") from e
-    except anthropic.PermissionDeniedError as e:
-        raise AciklamaHatasi("Anthropic hesabı bu işlem için yetkili değil (kredi bitmiş olabilir).") from e
-    except anthropic.BadRequestError as e:
-        mesaj = str(getattr(e, "message", e))
-        if "credit" in mesaj.lower() or "balance" in mesaj.lower():
-            raise AciklamaHatasi("Anthropic hesabında kredi bitmiş.") from e
-        raise AciklamaHatasi(f"Claude isteği reddetti: {mesaj}") from e
-    except anthropic.RateLimitError as e:
-        raise AciklamaHatasi("Claude şu an yoğun, istek sınırına takıldı.") from e
-    except anthropic.APIStatusError as e:
-        raise AciklamaHatasi(f"Claude hatası ({e.status_code}).") from e
-    except anthropic.APIConnectionError as e:
-        raise AciklamaHatasi("Claude'a bağlanılamadı (internet sorunu).") from e
+    sonuc = _cagir(ayar, sistem, secili, metin, istemci=istemci)
+    hatalar = kural_hatalari(sonuc.get("aciklama", ""), ayar, tur)
+    if hatalar:  # bir kez, hatayı söyleyerek yeniden dene
+        sonuc = _cagir(ayar, sistem, secili, metin + "\n\n" + duzeltme(sonuc, hatalar),
+                       istemci=istemci)
+        hatalar = kural_hatalari(sonuc.get("aciklama", ""), ayar, tur)
+    if hatalar:
+        raise AciklamaHatasi("Açıklama iki denemede de kurallara uymadı: " + " ".join(hatalar))
+    if ayar.get("kalite_kapisi", True):
+        sonuc, puan = _kalite_kapisi(sonuc, ayar, tur, sistem, secili, metin, istemci)
 
     aciklama = sonuc["aciklama"].strip().translate(SAPKASIZ)
     etiketler = etiketleri_kur(sonuc.get("proje_etiketleri", []), ayar, gecmis_etiketler)
@@ -457,21 +479,20 @@ def aciklama_yaz(gorseller: list[Path], bilgi: str | None, onceki_aciklamalar: l
 
 
 def _kalite_kapisi(sonuc: dict, ayar: dict, tur: str, sistem: str, secili: list[Path],
-                   metin: str) -> tuple[dict, int | None]:
+                   metin: str, istemci=None) -> tuple[dict, int | None]:
     """Eşiğin altındaki metin bir kez, puanlayıcının gerekçesiyle yeniden yazılır; iki
     denemeden iyisi kalır. O da asgari puanın altındaysa gönderi hazırlanmaz (hata)."""
-    model = ayar["model"]
     esik = int(ayar.get("kalite_esigi", 7))
     asgari = int(ayar.get("kalite_asgari", 6))
-    puan, gerekce = kalite_puani(sonuc.get("aciklama", ""), tur, model)
+    puan, gerekce = kalite_puani(sonuc.get("aciklama", ""), tur, ayar, istemci)
     if puan < 0 or puan >= esik:
         return sonuc, (puan if puan >= 0 else None)
     istek = (metin + "\n\nÖnceki denemen kalite kapısında " + f"{puan}/10 aldı:\n"
              + json.dumps(sonuc, ensure_ascii=False)
              + f"\nEditörün notu: {gerekce}\nBu notu düzelten, daha kısa ve keskin yeni bir metin yaz.")
-    yeni = _abonelik_cagir(model, sistem, secili, istek)
+    yeni = _cagir(ayar, sistem, secili, istek, istemci=istemci)
     if not kural_hatalari(yeni.get("aciklama", ""), ayar, tur):
-        puan2, gerekce2 = kalite_puani(yeni.get("aciklama", ""), tur, model)
+        puan2, gerekce2 = kalite_puani(yeni.get("aciklama", ""), tur, ayar, istemci)
         if puan2 < 0 or puan2 > puan:
             sonuc, puan, gerekce = yeni, (puan2 if puan2 >= 0 else esik), gerekce2
     if puan < asgari:

@@ -39,6 +39,25 @@ Pzt 09-10, Sal 08:30-09:30, Çar 12-13, Per 08:30-09:30, Cum 10-11 (İstanbul). 
   Windows Görev Zamanlayıcı: "LinkedIn renderlari gonder" (her gün 10:00 + oturum açılışı).
   Kayıt `_yerel/yuklenenler.json`, günlük `_yerel/renderlari_gonder.log`.
 - Kod güncelleme: `_yerel/github_yukle.py "mesaj [skip ci]"` (kayit/, hazir/, renderlar/ ASLA gönderilmez).
-- Gizli değerler: `_yerel/gizli_yukle.py BUFFER_API_KEY CLAUDE_CODE_OAUTH_TOKEN GMAIL_ADRES GMAIL_UYGULAMA_SIFRESI BILDIRIM_EPOSTA`.
+- Metni yazan (2026-12-11'den beri): önce Claude API (`ANTHROPIC_API_KEY`, Ultra üyeliğin aylık 200$ API kredisi,
+  model claude-opus-5-5, yazım efor medium, puan efor low). API olmazsa (kredi bitti, anahtar yok, bağlantı)
+  aynı istek Claude aboneliğiyle (`CLAUDE_CODE_OAUTH_TOKEN`, Claude Code) tekrarlanır. Ayar: config `aciklama.motor`
+  (`api` | `claude_abonelik`) ve `yedek_abonelik`. Kalite kapısı da aynı yoldan gider.
+- Gizli değerler: `_yerel/gizli_yukle.py ANTHROPIC_API_KEY BUFFER_API_KEY CLAUDE_CODE_OAUTH_TOKEN GMAIL_ADRES GMAIL_UYGULAMA_SIFRESI BILDIRIM_EPOSTA`.
 - Elle çalıştırma: `_yerel/calistir_bekle.ps1 [-Deneme] [-EnFazla N]`.
 - Testler: `cd linkedin-otomasyon && ..\.venv\Scripts\python.exe -m pytest`.
+
+## Müşteri rutini ve mesaj asistanı (yalnız bu bilgisayarda, depoya GİTMEZ)
+Tarif ve kurallar `MUSTERI_RUTINI.md` (kişi/firma adı içerir, herkese açık depoya asla yüklenmez).
+- Windows görevleri: "LinkedIn Rutini Sabah" (hafta içi 10:30), "LinkedIn Rutini Aksam" (16:30),
+  "LinkedIn Mesaj Kontrolu" (2026-12-03'ten beri 24 saat, 15 dakikada bir). Hepsi
+  `_yerel/linkedin_rutin.py sabah|aksam|mesaj` > `claude -p --chrome` (kullanıcının Chrome'u, LinkedIn oturumu).
+  LinkedIn kişisel hesaba resmi mesaj izni vermediği için bilgisayar ve Chrome açık olmalı.
+- Mesaj kontrolü iki adım: ucuz okuma (`_yerel/mesaj_kontrol_istemi.md`, haiku) yeni konuşma bulursa cevap
+  çalışması (`_yerel/rutin_istemi.md`, sonnet). Görülenler `_yerel/mesaj_durum.json`, günlük `_yerel/rutin.log`,
+  raporlar `_yerel/rutin_rapor/`. Karar gerekirse kullanıcıya mail.
+- Mesaj metinlerini ChatGPT yazar: `_yerel/chatgpt_yaz.py <istek.json>` (denetimli; kayıt `_yerel/chatgpt.log`).
+  Sıra (2026-12-11): önce ChatGPT üyeliği (masaüstü uygulamasıyla gelen Codex, bedava; kullanıcı Türkçesini seviyor),
+  olmazsa Claude API (aylık 200$ kredi, claude-opus-5-5), o da olmazsa OpenAI kredisi. Mesaj kontrolü saatte bir
+  OpenAI kredisine bakar; bittiyse yalnız Claude API de çalışmıyorsa mail atar.
+- Otomatik mesaj gitmeyecek kişiler: `_yerel/yazilmaz.txt` (bir satıra bir ad).
